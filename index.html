@@ -46,7 +46,7 @@ fetch('articles/index.json').then(response=>{if(!response.ok)throw new Error('in
  const list=document.getElementById('article-list');list.replaceChildren();
  if(!Array.isArray(items)||items.length===0){list.innerHTML='<p class="empty">記事はまだありません。</p>';return;}
  items.slice().reverse().forEach(item=>{
-  const link=document.createElement('a');link.className='article-card';link.href=item.path;
+  const link=document.createElement('a');link.className='article-card';link.href='article.html?path='+encodeURIComponent(item.path);
   const meta=document.createElement('div');meta.className='article-meta';meta.textContent=item.date||'RESEARCH NOTE';
   const title=document.createElement('h3');title.textContent=item.title||'研究ノート';
   const summary=document.createElement('p');summary.textContent=item.summary||'';
